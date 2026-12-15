@@ -25,7 +25,7 @@ __all__ = [
     "ConversionResult",
     "SurveyResult",
     "DirResult",
-    "Ats2AtssError"
+    "Ats2AtssError",
 ]
 
 

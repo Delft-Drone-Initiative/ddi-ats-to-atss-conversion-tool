@@ -215,7 +215,8 @@ def test_convert_dir(recording, tmp_path):
 
 def test_convert_survey(recording, converted, tmp_path):
     """convert_survey on a survey folder that contains only this recording (via a link,
-    so neighbouring folders are never touched). Its output already exists, so nothing is rewritten."""
+    so neighbouring folders are never touched).
+     Its output already exists, so nothing is rewritten."""
     d = converted[recording]
     (tmp_path / recording.name).symlink_to(recording, target_is_directory=True)
     result = atsio.convert_survey_to_atss(tmp_path, d.out_dir.parent)
