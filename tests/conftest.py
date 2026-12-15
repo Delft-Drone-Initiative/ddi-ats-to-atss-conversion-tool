@@ -28,8 +28,8 @@ def pytest_addoption(parser):
         action="store",
         default=DATA_PATH,
         help="an .ats file, a recording folder, or a folder of recordings "
-             f"(default: DATA_PATH in tests/conftest.py, now {DATA_PATH!r}; "
-             "if both are unset: synthetic recordings)",
+        f"(default: DATA_PATH in tests/conftest.py, now {DATA_PATH!r}; "
+        "if both are unset: synthetic recordings)",
     )
 
 
