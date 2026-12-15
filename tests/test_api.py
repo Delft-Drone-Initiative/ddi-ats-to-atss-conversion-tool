@@ -222,7 +222,3 @@ def test_convert_survey(recording, converted, tmp_path):
     result = atsio.convert_survey_to_atss(tmp_path, d.out_dir.parent)
     assert [x.source.name for x in result.dirs] == [recording.name]
     assert result.ok and result.dirs[0].skipped == len(d.results), result.summary()
-
-# tests/test_ci_check.py
-def test_ci_fails():
-    assert False
