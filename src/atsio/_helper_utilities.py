@@ -1,14 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Stichting Delft Drones Initiative
+#
+# SPDX-License-Identifier: Apache-2.0
+
 import json
 import logging
 import math
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
 
 from ._errors import AtsFormatError
-from ._metadata import AtsHeader, AtssMeta
 from ._headers import ATS_HEADER_BYTES
+from ._metadata import AtsHeader, AtssMeta
 
 CHUNK = 1 << 20  # samples per write: ~8 MB of float64
 

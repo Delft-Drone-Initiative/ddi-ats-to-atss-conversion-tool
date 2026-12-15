@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Stichting Delft Drones Initiative
+#
+# SPDX-License-Identifier: Apache-2.0
+
 import logging
 import xml.etree.ElementTree as ET
 from dataclasses import replace
@@ -240,7 +244,8 @@ def read_calibration(ats_path: str | Path, hdr: AtsHeader | None = None) -> Cali
 def _convert_atss_to_frames(ats_file: Path, savedir: Path, mmap: bool = True):
     """
     Read ONE .atss channel. `path` may point at the .atss, the .json, or the base name.
-    Returns pandas dataFrame(data, meta): data is a float64 numpy array, meta merges the filename tags
+    Returns pandas dataFrame(data, meta): data is a float64 numpy array,
+    meta merges the filename tags
     with the json header. Set mmap=True to avoid loading huge files fully into RAM.
     """
     ...
@@ -248,7 +253,8 @@ def _convert_atss_to_frames(ats_file: Path, savedir: Path, mmap: bool = True):
 
 def _convert_measurement_to_frames(folder_path: Path, savedir: Path, mmap: bool = True):
     """
-    Convert one measurement folder to dataFrames. `path` may point at the .atss, the .json, or the base name.
+    Convert one measurement folder to dataFrames. `path` may point at the .atss, the .json,
+    or the base name.
     Returns (data, meta): data is a float64 numpy array, meta merges the filename tags
     with the json header. Set mmap=True to avoid loading huge files fully into RAM.
     """
@@ -257,7 +263,8 @@ def _convert_measurement_to_frames(folder_path: Path, savedir: Path, mmap: bool 
 
 def _convert_survey_to_frames(folder_path: Path, savedir: Path, mmap: bool = True):
     """
-    Convert one entire survey to dataFrames. `path` may point at the .atss, the .json, or the base name.
+    Convert one entire survey to dataFrames. `path` may point at the .atss, the .json,
+     or the base name.
     Returns (data, meta): data is a float64 numpy array, meta merges the filename tags
     with the JSON header. Set mmap=True to avoid loading huge files fully into RAM.
     """

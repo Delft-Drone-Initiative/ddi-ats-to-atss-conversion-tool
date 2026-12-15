@@ -14,7 +14,7 @@ import numpy as np
 
 from ._errors import AtsFormatError, CalibrationError
 from ._headers import ATS_HEADER_BYTES, header_from_bytes
-from ._metadata import AtsHeader, Calibration, MIN_CAL_SIZE
+from ._metadata import MIN_CAL_SIZE, AtsHeader, Calibration
 
 log = logging.getLogger(__name__)
 
@@ -287,5 +287,3 @@ def calibration_for_header(
     if hdr.channel_type in ("Ex", "Ey") and serial == 0:  # MTHotel convention
         serial = 1 if hdr.channel_type == "Ex" else 2
     return select_calibration(list(cals), hdr.sensor_type, serial, hdr.chopper)
-
-

@@ -1,6 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Stichting Delft Drones Initiative
+#
+# SPDX-License-Identifier: Apache-2.0
+
 import math
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 MIN_CAL_SIZE = 6  # MTHotel mt_base.hpp: fewer points are not interpolated
@@ -121,7 +125,7 @@ class AtsHeader:
 
     @property
     def start_datetime(self) -> datetime:
-        return datetime.fromtimestamp(self.start, tz=timezone.utc)
+        return datetime.fromtimestamp(self.start, tz=UTC)
 
     @property
     def latitude(self) -> float:
