@@ -8,12 +8,12 @@ from pathlib import Path
 import pytest
 
 import atsio
-from atsio._errors import AtsFormatError, CalibrationError, ConversionError
+from atsio import AtsFormatError, CalibrationError, ConversionError
 
 
 @pytest.mark.parametrize("error", [AtsFormatError, CalibrationError, ConversionError])
 def test_every_error_is_an_atsio_error(error):
-    assert issubclass(error, atsio.Ats2AtssError)
+    assert issubclass(error, atsio.AtsioError)
 
 
 @pytest.mark.parametrize("error", [AtsFormatError, CalibrationError])
@@ -39,7 +39,7 @@ def test_broken_file_raises_a_catchable_conversion_error(tmp_path):
     folder.mkdir()
     (folder / "broken.ats").write_bytes(bytes(100))  # shorter than the 1024-byte header
 
-    with pytest.raises(atsio.Ats2AtssError) as caught:  # one except catches it
+    with pytest.raises(atsio.AtsioError) as caught:  # one except catches it
         atsio.convert_dir_to_atss(folder, tmp_path / "out")
 
     e = caught.value

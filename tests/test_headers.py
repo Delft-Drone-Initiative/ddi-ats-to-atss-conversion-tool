@@ -8,9 +8,8 @@ import struct
 
 import pytest
 
-from atsio._errors import AtsFormatError
+from atsio import AtsFormatError, AtsHeader
 from atsio._headers import ATS_HEADER_BYTES, header_from_bytes, header_to_bytes, read_ats_header
-from atsio.models import AtsHeader
 
 
 def test_layout_is_1024_bytes_and_offsets_match():
