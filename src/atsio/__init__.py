@@ -17,7 +17,13 @@ from ._api import (
     read_calibration,
 )
 from ._calibration import read_xml_calibrations
-from ._errors import AtsFormatError, AtsioError, CalibrationError, ConversionError
+from ._errors import (
+    AtsFormatError,
+    AtsioError,
+    CalibrationError,
+    ConversionError,
+    OutOfSpaceError,
+)
 from .models import (
     AtsHeader,
     AtssMeta,
@@ -51,12 +57,8 @@ __all__ = [
     "AtsFormatError",
     "CalibrationError",
     "ConversionError",
+    "OutOfSpaceError",
 ]
-
-
-def main() -> None:
-    """Placeholder until the command-line interface exists (plan step 8)."""
-    print("atsio: the command-line interface is not implemented yet")
 
 
 # Show public names as atsio.X (not atsio._api.X / atsio.models.X) in reprs,

@@ -5,12 +5,14 @@
 
 from __future__ import annotations
 
+import errno
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
 
-from ._errors import AtsFormatError
+from ._errors import AtsFormatError, OutOfSpaceError
 from ._headers import ATS_HEADER_BYTES
 from .models import AtsHeader, AtssMeta
 
@@ -41,12 +43,36 @@ def write_atss_data(ats_path: Path, hdr: AtsHeader, lsb: float, atss_path: Path)
     dtype = sample_dtype(ats_path, hdr)
     n = hdr.n_samples
     counts = np.memmap(ats_path, dtype=dtype, mode="r", offset=ATS_HEADER_BYTES, shape=(n,))
+    needed = n * 8
+    free = shutil.disk_usage(atss_path.parent).free
+    if free < needed:
+        raise OutOfSpaceError(
+            errno.ENOSPC,
+            f"{atss_path.name} needs {_mb(needed)} but {atss_path.parent} has {_mb(free)} free",
+        )
     tmp = atss_path.with_suffix(".atss.part")
-    with open(tmp, "wb") as out:
-        for i in range(0, n, CHUNK):
-            (counts[i : i + CHUNK].astype("<f8") * lsb).tofile(out)
+    try:
+        with open(tmp, "wb") as out:
+            for i in range(0, n, CHUNK):
+                (counts[i : i + CHUNK].astype("<f8") * lsb).tofile(out)
+    except OSError as e:
+        tmp.unlink(missing_ok=True)  # never leave a half-written file behind
+        # numpy reports a full disk as "N requested and M written", without an errno
+        if e.errno == errno.ENOSPC or "requested and" in str(e):
+            raise OutOfSpaceError(
+                errno.ENOSPC, f"disk full while writing {atss_path} ({_mb(needed)})"
+            ) from e
+        raise OSError(f"{atss_path}: {e}") from e
     tmp.replace(atss_path)  # only a complete file gets the final name
     return n
+
+
+def _mb(n_bytes: int) -> str:
+    """Human-readable size: 412 kB, 106.0 MB, 3.7 GB."""
+    for unit, size in (("GB", 1e9), ("MB", 1e6)):
+        if n_bytes >= size:
+            return f"{n_bytes / size:.1f} {unit}"
+    return f"{n_bytes / 1e3:.0f} kB"
 
 
 def write_atss_json(meta: AtssMeta, json_path: Path) -> None:

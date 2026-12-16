@@ -43,3 +43,7 @@ class ConversionError(AtsioError):
         super().__init__(message)
         self.results: list[Any] = list(results or [])
         self.failures: dict[Path, Exception] = dict(failures or {})
+
+
+class OutOfSpaceError(AtsioError, OSError):
+    """The output disk is full, or too small for the next file. Stops the whole run."""
