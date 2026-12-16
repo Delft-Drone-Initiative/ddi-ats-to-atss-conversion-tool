@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 Stichting Delft Drones Initiative
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Bug report
+description: Something converts wrongly, crashes, or behaves unexpectedly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please **do not attach real recordings** or paste values
+        from them (positions, serial numbers, calibration tables) unless you are allowed
+        to share them publicly. Security problems: see SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: atsio version
+      description: Output of `uv run atsio --version`
+      placeholder: atsio 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and Python version
+      placeholder: Fedora 43, Python 3.13
+    validations:
+      required: true
+  - type: input
+    id: logger
+    attributes:
+      label: Data logger and sample rate
+      placeholder: ADU-08e, 524288 Hz
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or code you ran
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the full output, preferably run with `-v`.
+    validations:
+      required: true

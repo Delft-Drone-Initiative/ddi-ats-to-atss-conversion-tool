@@ -56,6 +56,16 @@ uv run reuse lint
 uv run pytest
 ```
 
+To run these checks automatically before every commit, set up the
+pre-commit hooks once:
+
+```bash
+uv run pre-commit install
+```
+
+A commit is then stopped when ruff or `reuse lint` finds a problem; ruff fixes
+what it can, so `git add` the changes and commit again.
+
 New files need a license header. You can add one with:
 
 ```bash

@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Stichting Delft Drones Initiative
+#
+# SPDX-License-Identifier: Apache-2.0
+
+cff-version: 1.2.0
+message: "If you use atsio in your research, please cite it as below."
+type: software
+title: "atsio: convert Metronix .ats recordings to .atss"
+abstract: >-
+  A pure-Python tool and library that converts Metronix ADU .ats recordings into
+  the open .atss format with JSON metadata and sensor calibration, following the
+  MTHotel conventions.
+authors:
+  - family-names: Tjon-A-Meeuw
+    given-names: Geronimo
+    email: geronimo@delftdrones.eu
+    affiliation: Stichting Delft Drones Initiative
+version: 0.1.0
+date-released: "2026-12-16"
+license: Apache-2.0
+repository-code: "https://github.com/Delft-Drone-Initiative/ddi-ats-to-atss-conversion-tool"
+keywords:
+  - magnetotellurics
+  - Metronix
+  - ADU
+  - ats
+  - atss
+  - geophysics

@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Stichting Delft Drones Initiative
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Runs the same checks as CI before every commit. Set up once with:
+#   uv run pre-commit install
+# The hooks call the tools from uv.lock, so their versions always match CI.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyi]
+      - id: reuse
+        name: reuse lint
+        entry: uv run reuse lint
+        language: system
+        pass_filenames: false
