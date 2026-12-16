@@ -11,24 +11,21 @@ from ._calibration import (
     _cached_xml,
     calibration_for_header,
     normalize_sensor_name,
-    read_ats_header,
     xml_path_for,
 )
 from ._errors import Ats2AtssError, CalibrationError, ConversionError
-from ._helper_utilities import (
-    ats_files,
+from ._headers import read_ats_header
+from ._interpret import (
     atss_basename,
     azimuth,
     channel_type,
     filter_string,
     lsb_and_units,
-    sample_dtype,
     system_name,
     tilt,
-    write_atss_data,
-    write_atss_json,
 )
-from ._metadata import AtsHeader, AtssMeta, Calibration, ConversionResult, DirResult, SurveyResult
+from ._writer import ats_files, sample_dtype, write_atss_data, write_atss_json
+from .models import AtsHeader, AtssMeta, Calibration, ConversionResult, DirResult, SurveyResult
 
 log = logging.getLogger(__name__)
 
@@ -239,43 +236,3 @@ def read_calibration(ats_path: str | Path, hdr: AtsHeader | None = None) -> Cali
             normalize_sensor_name(hdr.sensor_type), hdr.sensor_serial_number, hdr.chopper
         )
     return calibration_for_header(cals, hdr)
-
-
-def _convert_atss_to_frames(ats_file: Path, savedir: Path, mmap: bool = True):
-    """
-    Read ONE .atss channel. `path` may point at the .atss, the .json, or the base name.
-    Returns pandas dataFrame(data, meta): data is a float64 numpy array,
-    meta merges the filename tags
-    with the json header. Set mmap=True to avoid loading huge files fully into RAM.
-    """
-    ...
-
-
-def _convert_measurement_to_frames(folder_path: Path, savedir: Path, mmap: bool = True):
-    """
-    Convert one measurement folder to dataFrames. `path` may point at the .atss, the .json,
-    or the base name.
-    Returns (data, meta): data is a float64 numpy array, meta merges the filename tags
-    with the json header. Set mmap=True to avoid loading huge files fully into RAM.
-    """
-    ...
-
-
-def _convert_survey_to_frames(folder_path: Path, savedir: Path, mmap: bool = True):
-    """
-    Convert one entire survey to dataFrames. `path` may point at the .atss, the .json,
-     or the base name.
-    Returns (data, meta): data is a float64 numpy array, meta merges the filename tags
-    with the JSON header. Set mmap=True to avoid loading huge files fully into RAM.
-    """
-    ...
-
-
-__all__ = [
-    "convert_dir_to_atss",
-    "convert_ats_file",
-    "read_ats_header",
-    "read_calibration",
-    "convert_ats_file",
-    "convert_survey_to_atss",
-]

@@ -11,7 +11,7 @@ from ._api import (
     read_calibration,
 )
 from ._errors import Ats2AtssError
-from ._metadata import ConversionResult, DirResult, SurveyResult
+from .models import ConversionResult, DirResult, SurveyResult
 
 __version__ = version("atsio")
 

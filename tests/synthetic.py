@@ -19,6 +19,7 @@ Usage:
 
 from __future__ import annotations
 
+import dataclasses
 import struct
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -27,7 +28,7 @@ from xml.sax.saxutils import escape
 
 import numpy as np
 
-from atsio._headers import _FMT, ATS_HEADER_FIELDS
+from atsio._headers import header_from_bytes, header_to_bytes
 
 N_SAMPLES = 4096  # per channel; small, but more than one 1 MiB write chunk is not needed
 LOGGER_SERIAL = 101  # made up
@@ -182,11 +183,7 @@ def _header_bytes(rec: Recording, ch: Channel) -> bytes:
         "ADB_board_type": rec.board,
         "XmlHeader": rec.measdoc,
     }
-    packed = []
-    for name, code in ATS_HEADER_FIELDS:
-        value = values.get(name, "" if code.endswith("s") else 0)
-        packed.append(value.encode() if isinstance(value, str) else value)
-    return struct.pack(_FMT, *packed)
+    return header_to_bytes(dataclasses.replace(header_from_bytes(bytes(1024)), **values))
 
 
 def _write_ats(path: Path, rec: Recording, ch: Channel, rng: np.random.Generator) -> None:

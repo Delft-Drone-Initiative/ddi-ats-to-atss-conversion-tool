@@ -11,10 +11,11 @@ Fields are declared in byte order. Do NOT reorder, insert or remove fields.
 from __future__ import annotations
 
 import struct
-from dataclasses import fields
+from dataclasses import astuple, fields
+from pathlib import Path
 
 from ._errors import AtsFormatError
-from ._metadata import AtsHeader
+from .models import AtsHeader
 
 # Derived from the class: the class is the layout.
 ATS_HEADER_FIELDS: list[tuple[str, str]] = [
@@ -38,3 +39,20 @@ def header_from_bytes(raw: bytes) -> AtsHeader:
             value = value.split(b"\x00", 1)[0].decode("utf-8", "replace").strip()
         values.append(value)
     return AtsHeader(*values)
+
+
+def header_to_bytes(hdr: AtsHeader) -> bytes:
+    """Encode an AtsHeader back to 1024 bytes (strings NUL-padded); e.g. for test files."""
+    values = [v.encode("utf-8") if isinstance(v, str) else v for v in astuple(hdr)]
+    return struct.pack(_FMT, *values)
+
+
+def read_ats_header(path: str | Path) -> AtsHeader:
+    """Read the header of an .ats file."""
+    path = Path(path)
+    with open(path, "rb") as fh:
+        raw = fh.read(ATS_HEADER_BYTES)
+    try:
+        return header_from_bytes(raw)
+    except AtsFormatError as e:
+        raise AtsFormatError(f"{path}: {e}") from None
