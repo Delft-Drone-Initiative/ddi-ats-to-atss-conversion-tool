@@ -13,7 +13,7 @@ from ._calibration import (
     normalize_sensor_name,
     xml_path_for,
 )
-from ._errors import AtsioError, CalibrationError, ConversionError
+from ._errors import AtsioError, CalibrationError, ConversionError, OutOfSpaceError
 from ._headers import read_ats_header
 from ._interpret import (
     atss_basename,
@@ -127,10 +127,9 @@ def _convert_dir(
             results.append(
                 convert_ats_file(p, out_dir, calibration=calibration, overwrite=overwrite)
             )
-        except (
-            AtsioError,
-            OSError,
-        ) as e:  # bad, truncated or unreadable file: record, continue
+        except OutOfSpaceError:
+            raise  # every next file would fail too: stop the whole run
+        except (AtsioError, OSError) as e:  # bad, truncated or unreadable file: record, continue
             log.error("%s", e)
             failures[p] = e
     return DirResult(measurement_dir, out_dir, tuple(results), failures)
@@ -205,9 +204,7 @@ def convert_survey_to_atss(
         for d in with_ats
     )
     result = SurveyResult(survey_dir, savedir, dirs)
-    (log.info if result.ok else log.warning)(
-        "survey %s done:\n%s", survey_dir.name, result.summary()
-    )
+    log.info("survey %s done:\n%s", survey_dir.name, result.summary())
     return result
 
 

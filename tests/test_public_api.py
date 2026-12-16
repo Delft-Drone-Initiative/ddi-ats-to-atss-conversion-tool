@@ -25,6 +25,7 @@ PUBLIC = {
     "AtsFormatError",
     "CalibrationError",
     "ConversionError",
+    "OutOfSpaceError",
 }
 
 
@@ -54,5 +55,10 @@ def test_version_is_a_string():
 
 
 def test_errors_reachable_from_the_package():
-    for err in (atsio.AtsFormatError, atsio.CalibrationError, atsio.ConversionError):
+    for err in (
+        atsio.AtsFormatError,
+        atsio.CalibrationError,
+        atsio.ConversionError,
+        atsio.OutOfSpaceError,
+    ):
         assert issubclass(err, atsio.AtsioError)
