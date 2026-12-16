@@ -12,9 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-from ._errors import AtsFormatError, CalibrationError
-from ._headers import ATS_HEADER_BYTES, header_from_bytes
-from ._metadata import MIN_CAL_SIZE, AtsHeader, Calibration
+from ._errors import CalibrationError
+from .models import MIN_CAL_SIZE, UNKNOWN_DATETIME, AtsHeader, Calibration
 
 log = logging.getLogger(__name__)
 
@@ -24,7 +23,6 @@ _AMP_FACTOR = {
     "V/(nT*Hz)": lambda f: f * 1000.0,  # -> mV/nT
     "mV/nT": lambda f: 1.0,
 }  # already new format
-UNKNOWN_DATETIME = "1970-01-01T00:00:00"
 _DUP_TOLERANCE = 0.01  # MTHotel: duplicates within 1 % are dropped, otherwise an error
 
 
@@ -161,17 +159,6 @@ def _clean_table(f, a, p, label: str) -> tuple[list[float], list[float], list[fl
         log.warning("%s: dropping duplicate calibration row at %g Hz", label, f[i])
         keep[i] = False
     return f[keep].tolist(), a[keep].tolist(), p[keep].tolist()
-
-
-def read_ats_header(path: str | Path) -> AtsHeader:
-    """Read the header of an .ats file."""
-    path = Path(path)
-    with open(path, "rb") as fh:
-        raw = fh.read(ATS_HEADER_BYTES)
-    try:
-        return header_from_bytes(raw)
-    except AtsFormatError as e:
-        raise AtsFormatError(f"{path}: {e}") from None
 
 
 def read_xml_calibrations(xml_path: str | Path) -> list[Calibration]:

@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Stichting Delft Drones Initiative
 #
 # SPDX-License-Identifier: Apache-2.0
+"""Data structures. Imports nothing from the package, so every module can import it."""
 
 import math
 from dataclasses import dataclass, field
