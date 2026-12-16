@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Exceptions raised by atsio.
 
-Every error atsio raises on purpose derives from ``Ats2AtssError``, so callers can
-catch them all with one ``except atsio.Ats2AtssError``. The subclasses that also
+Every error atsio raises on purpose derives from ``AtsioError``, so callers can
+catch them all with one ``except atsio.AtsioError``. The subclasses that also
 derive from ``ValueError`` keep working for code that catches ``ValueError``.
 """
 
@@ -14,19 +14,19 @@ from pathlib import Path
 from typing import Any
 
 
-class Ats2AtssError(Exception):
+class AtsioError(Exception):
     """Base class for all atsio errors."""
 
 
-class AtsFormatError(Ats2AtssError, ValueError):
+class AtsFormatError(AtsioError, ValueError):
     """The file is not a readable .ats file (too short, truncated, sliced, unsupported)."""
 
 
-class CalibrationError(Ats2AtssError, ValueError):
+class CalibrationError(AtsioError, ValueError):
     """A measdoc XML is present but its calibration is unusable."""
 
 
-class ConversionError(Ats2AtssError):
+class ConversionError(AtsioError):
     """One or more files of a batch could not be converted.
 
     Attributes:

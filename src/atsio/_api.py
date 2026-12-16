@@ -13,7 +13,7 @@ from ._calibration import (
     normalize_sensor_name,
     xml_path_for,
 )
-from ._errors import Ats2AtssError, CalibrationError, ConversionError
+from ._errors import AtsioError, CalibrationError, ConversionError
 from ._headers import read_ats_header
 from ._interpret import (
     atss_basename,
@@ -128,7 +128,7 @@ def _convert_dir(
                 convert_ats_file(p, out_dir, calibration=calibration, overwrite=overwrite)
             )
         except (
-            Ats2AtssError,
+            AtsioError,
             OSError,
         ) as e:  # bad, truncated or unreadable file: record, continue
             log.error("%s", e)

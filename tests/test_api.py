@@ -105,7 +105,7 @@ def converted(request, tmp_path_factory) -> dict[Path, atsio.DirResult]:
         for p in files:
             try:
                 res.append(atsio.convert_ats_file(p, out, overwrite=True))
-            except (atsio.Ats2AtssError, OSError) as e:
+            except (atsio.AtsioError, OSError) as e:
                 fail[p] = e
         results[d] = atsio.DirResult(d, out, tuple(res), fail)
     return results
