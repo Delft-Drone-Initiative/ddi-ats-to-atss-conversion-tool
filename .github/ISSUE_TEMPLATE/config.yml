@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Stichting Delft Drones Initiative
+#
+# SPDX-License-Identifier: Apache-2.0
+
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Delft-Drone-Initiative/ddi-ats-to-atss-conversion-tool/security/advisories/new
+    about: Please report security problems privately, not in a public issue.
