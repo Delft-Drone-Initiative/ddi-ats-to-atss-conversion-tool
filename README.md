@@ -97,7 +97,9 @@ try:
 except atsio.ConversionError as e:  # some files failed; e.results holds the ones that worked
     print(e.failures)
 
-result = atsio.convert_ats_file("rec/101_V01_C02_R000_THx_BH_524288H.ats", "atss/", calibration=False)
+result = atsio.convert_ats_file(
+    "rec/101_V01_C02_R000_THx_BH_524288H.ats", "atss/", calibration=False
+)
 print(result.atss, result.json, result.meta.units)
 
 # read without converting
